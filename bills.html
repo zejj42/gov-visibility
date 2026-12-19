@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>הצעות חוק · מה הממשלה עושה?</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/site.css?v=20261220d">
+</head>
+<body data-page="bills">
+  <main class="container">
+    <div class="page-head">
+      <div class="breadcrumb">ראשי / הצעות חוק</div>
+      <h1>הצעות חוק</h1>
+      <p class="lead">כל הצעות החוק שהונחו בכנסת ה-26: מה הוצע, מי הציע, ובאיזה שלב זה נמצא.</p>
+    </div>
+
+    <div class="pipeline" id="pipeline" aria-label="שלבי החקיקה"></div>
+
+    <section>
+      <div class="bill-search">
+        <input type="search" id="bill-q" placeholder="חיפוש בשם ההצעה, למשל: בינה מלאכותית" aria-label="חיפוש הצעות חוק">
+        <select id="bill-party" aria-label="מפלגת היוזם/ת הראשי/ת"><option value="">כל המפלגות</option></select>
+        <select id="bill-kind" aria-label="סוג החקיקה"><option value="">כל סוגי החקיקה</option></select>
+        <select id="bill-origin" aria-label="חדשות או מהכנסת הקודמת"><option value="">חדשות וישנות</option></select>
+      </div>
+
+      <div class="top-sponsors">
+        <h2>היוזמים הפעילים <span class="muted small">לפי מספר ההצעות שהם יוזמים ראשיים שלהן</span></h2>
+        <div class="ts-list" id="top-sponsors"></div>
+      </div>
+
+      <div class="bill-head">
+        <div class="muted small" id="bill-count"></div>
+        <button class="linkish small" id="bill-clear" hidden>ניקוי הסינון</button>
+      </div>
+      <ol class="bill-list" id="bill-list"></ol>
+      <button class="btn-more" id="bill-more" hidden>הצג עוד</button>
+    </section>
+
+    <p class="provenance-line muted small">מקור: המידע הפתוח של הכנסת. נאסף ב-<span id="bill-collected"></span>. <a href="about.html">על המקורות והעקרונות ←</a></p>
+  </main>
+  <dialog class="popup" id="popup" aria-label="פרטי הצעת החוק"></dialog>
+  <script src="js/layout.js?v=20261220d"></script>
+  <script src="js/government.js?v=20261220d"></script>
+  <script src="js/bills.js?v=20261220d"></script>
+</body>
+</html>

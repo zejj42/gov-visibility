@@ -1,0 +1,63 @@
+name: Daily update and publish
+
+# Every day: refresh the data from the Knesset's official open data, commit any changes,
+# and publish the site to GitHub Pages. Also publishes on every push to main.
+on:
+  schedule:
+    - cron: "30 3 * * *"   # 03:30 UTC (05:30 / 06:30 in Israel)
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+permissions:
+  contents: write   # commit the refreshed data
+  pages: write      # publish to GitHub Pages
+  id-token: write
+
+concurrency:
+  group: daily-update
+  cancel-in-progress: false
+
+jobs:
+  update:
+    # On a push the code just changed, so publish it as is; refresh data on the schedule or by hand.
+    if: github.event_name != 'push'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: Bills of the 26th Knesset
+        run: python3 scripts/fetch_knesset_bills.py
+      - name: Government members, parties and laws
+        run: python3 scripts/update_government.py
+      - name: Commit changes
+        run: |
+          git config user.name "gov-visibility-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/
+          if git diff --cached --quiet; then
+            echo "No changes."
+          else
+            git commit -m "data: daily update $(date -u +%Y-%m-%d)"
+            git push
+          fi
+
+  deploy:
+    needs: update
+    if: always() && (needs.update.result == 'success' || needs.update.result == 'skipped')
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main   # includes the data commit from the update job
+      - uses: actions/configure-pages@v6
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: .
+      - id: deployment
+        uses: actions/deploy-pages@v5

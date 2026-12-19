@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>הממשלה · מה הממשלה עושה?</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/site.css?v=20261220d">
+</head>
+<body data-page="government">
+  <main class="container">
+    <div class="page-head">
+      <div class="breadcrumb">ראשי / הממשלה</div>
+      <h1>הממשלה ה-38</h1>
+      <p class="lead">מה הממשלה החליטה ומה עבר בכנסת. לחצו על פריט בציר הזמן כדי לראות במה מדובר.</p>
+      <a class="page-link" href="cabinet.html">מי יושב בממשלה? להרכב הממשלה המלא ←</a>
+    </div>
+
+    <div class="stats" id="stats"></div>
+
+    <section>
+      <div class="tl-controls">
+        <div class="segmented" id="filter-range" role="group" aria-label="טווח זמן">
+          <button data-value="week" aria-pressed="false"><span class="lbl-long">שבוע אחרון</span><span class="lbl-short">שבוע</span></button>
+          <button data-value="month" aria-pressed="true"><span class="lbl-long">חודש אחרון</span><span class="lbl-short">חודש</span></button>
+          <button data-value="year" aria-pressed="false"><span class="lbl-long">שנה אחרונה</span><span class="lbl-short">שנה</span></button>
+          <button data-value="custom" aria-pressed="false"><span class="lbl-long">טווח תאריכים</span><span class="lbl-short">תאריכים</span></button>
+        </div>
+        <div class="filters" id="filter-kind" role="group" aria-label="סוג">
+          <button class="chip" data-value="all" aria-pressed="true">החלטות וחוקים</button>
+          <button class="chip" data-value="decision" aria-pressed="false">החלטות ממשלה</button>
+          <button class="chip" data-value="law" aria-pressed="false">חוקים בכנסת</button>
+          <button class="chip chip-bills" data-value="bill" aria-pressed="false" title="כל הצעות החוק שהונחו בכנסת – מאות פריטים">הצעות חוק</button>
+        </div>
+      </div>
+      <div class="custom-range" id="custom-range" hidden>
+        <label>מ- <input type="date" id="range-from"></label>
+        <label>עד <input type="date" id="range-to"></label>
+      </div>
+      <div class="tl-summary muted small" id="tl-summary"></div>
+      <div class="tl-frame">
+        <button class="tl-arrow tl-arrow-left" id="tl-older" aria-label="ישן יותר"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+        <div class="htl-wrap" id="tl-scroll">
+          <div class="htl" id="timeline"></div>
+        </div>
+        <button class="tl-arrow tl-arrow-right" id="tl-newer" aria-label="חדש יותר"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+      </div>
+      <dialog class="popup" id="popup" aria-label="פרטי הפריט"></dialog>
+    </section>
+
+
+
+    <p class="provenance-line muted small">כל המידע מגיע ממקורות רשמיים ונאסף ב-<span id="collected"></span>. <a href="about.html">על המקורות והעקרונות ←</a></p>
+  </main>
+  <script src="js/layout.js?v=20261220d"></script>
+  <script src="js/government.js?v=20261220d"></script>
+</body>
+</html>

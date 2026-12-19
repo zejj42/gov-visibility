@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>מה הממשלה עושה?</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/site.css?v=20261220d">
+</head>
+<body data-page="home">
+  <section class="pulse">
+    <div class="container">
+      <div class="pulse-kicker">הממשלה ה-38</div>
+      <div class="pulse-figures" id="hero-stats"></div>
+      <div class="milestones" id="milestones" aria-label="ציוני דרך"></div>
+      <div class="pulse-card">
+        <div class="pulse-chart" id="pulse-chart"></div>
+        <div class="pulse-caption" id="pulse-caption">לחצו על ריבוע כדי לראות במה מדובר.</div>
+        <div class="pulse-foot">
+          <div class="pulse-legend">
+            <span><i class="pc-box pc-decision pc-legend"></i>החלטות ממשלה</span>
+            <span><i class="pc-box pc-law pc-legend"></i>חוקים בכנסת</span>
+            <span><i class="pc-box pc-bills pc-legend"></i>הצעות חוק שהונחו</span>
+          </div>
+          <div class="pc-nav">
+            <button class="pc-arrow" id="pc-older" aria-label="שבועיים קודמים"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+            <span class="pc-range" id="pc-range"></span>
+            <button class="pc-arrow" id="pc-newer" aria-label="שבועיים הבאים"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <main class="container">
+    <section>
+      <div class="section-title">
+        <h2>עדכונים אחרונים</h2>
+        <a href="government.html" class="small">כל העדכונים ←</a>
+      </div>
+      <ol class="diary" id="latest"></ol>
+    </section>
+
+    <section>
+      <div class="grid grid-2">
+        <a class="card card-link entry-card" href="government.html">
+          <div class="icon" aria-hidden="true">🏛️</div>
+          <h2>הממשלה</h2>
+          <p class="muted">ציר זמן של החלטות וחוקים, ומי יושב בממשלה – לפי מפלגות.</p>
+          <div class="go">לעמוד הממשלה ←</div>
+        </a>
+        <a class="card card-link entry-card" href="ministries.html">
+          <div class="icon" aria-hidden="true">🗂️</div>
+          <h2>משרדי הממשלה <span class="badge badge-neutral">בקרוב</span></h2>
+          <p class="muted">זום־אין על משרד: פרויקטים, תקציבים וקבלנים. מתחילים במשרד התחבורה.</p>
+          <div class="go">למשרדים ←</div>
+        </a>
+      </div>
+    </section>
+
+    <p class="provenance-line muted small">כל המידע מגיע ממקורות רשמיים בלבד. <a href="about.html">על המקורות והעקרונות ←</a></p>
+  </main>
+  <dialog class="popup" id="popup" aria-label="פרטי הפריט"></dialog>
+  <script src="js/layout.js?v=20261220d"></script>
+  <script src="js/government.js?v=20261220d"></script>
+</body>
+</html>
