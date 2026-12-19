@@ -91,7 +91,7 @@ function billItem(b, people, meta) {
   };
 }
 let billsCache = null;
-const loadBills = async () => (billsCache ||= await (await fetch("data/bills.json?v=20261220d")).json());
+const loadBills = async () => (billsCache ||= await (await fetch("data/bills.json?v=20261220h")).json());
 
 // Sponsors as "name · party" chips, main sponsor first.
 function sponsorChips(list) {
@@ -118,6 +118,7 @@ function openDialog(bodyHtml, opts = {}) {
     dlg.addEventListener("click", (e) => {
       if (e.target === dlg) dlg.close();
     });
+    enableSwipeToClose(dlg);
     dlg.dataset.ready = "1";
   }
   const framed = !!(opts.head || opts.foot);
@@ -134,6 +135,53 @@ function openDialog(bodyHtml, opts = {}) {
   dlg.scrollTop = 0;
   dlg.querySelector(".pop-scroll")?.scrollTo(0, 0);
   return dlg;
+}
+
+// On a phone the pop-up is a bottom sheet: dragging it down (from its top, or when its
+// content is scrolled to the top) closes it; a short drag springs back.
+function enableSwipeToClose(dlg) {
+  let startY = null;
+  let dy = 0;
+  const scroller = () => dlg.querySelector(".pop-scroll") || dlg;
+  dlg.addEventListener(
+    "touchstart",
+    (e) => {
+      if (!window.matchMedia("(max-width: 720px)").matches) return;
+      const inHead = e.target.closest(".pop-head") || e.target === dlg.querySelector(".popup-body");
+      if (!inHead && scroller().scrollTop > 0) return;
+      startY = e.touches[0].clientY;
+      dy = 0;
+      dlg.style.transition = "none";
+    },
+    { passive: true }
+  );
+  dlg.addEventListener(
+    "touchmove",
+    (e) => {
+      if (startY === null) return;
+      dy = e.touches[0].clientY - startY;
+      if (dy > 0) {
+        dlg.style.transform = `translateY(${dy}px)`;
+        if (e.cancelable) e.preventDefault();
+      }
+    },
+    { passive: false }
+  );
+  dlg.addEventListener("touchend", () => {
+    if (startY === null) return;
+    startY = null;
+    dlg.style.transition = "transform .2s ease-out";
+    if (dy > Math.min(140, dlg.offsetHeight * 0.25)) {
+      dlg.style.transform = "translateY(100%)";
+      setTimeout(() => {
+        dlg.close();
+        dlg.style.transform = "";
+        dlg.style.transition = "";
+      }, 200);
+    } else {
+      dlg.style.transform = "";
+    }
+  });
 }
 
 function showItem(it, data) {
@@ -521,11 +569,20 @@ async function renderLatest() {
   // From the day the Knesset opened (bills are tabled from then, before the government formed) to today,
   // shown two weeks at a time, opening on the latest two weeks.
   // Pages are fixed two-week blocks counted from the Knesset's opening, so they never overlap.
-  const PAGE_DAYS = 14;
+  // Two weeks per page on wide screens, one week on phones (so the boxes can be big).
   const DAY_MS = 86400000;
   const firstDay = toDate(data.meta.knessetStart || data.meta.start);
-  const lastPage = Math.floor((today - firstDay) / DAY_MS / PAGE_DAYS);
+  const narrow = window.matchMedia("(max-width: 720px)");
+  let PAGE_DAYS = narrow.matches ? 7 : 14;
+  let lastPage = Math.floor((today - firstDay) / DAY_MS / PAGE_DAYS);
   let page = lastPage;
+  narrow.addEventListener("change", () => {
+    const shownDay = new Date(firstDay.getTime() + page * PAGE_DAYS * DAY_MS);
+    PAGE_DAYS = narrow.matches ? 7 : 14;
+    lastPage = Math.floor((today - firstDay) / DAY_MS / PAGE_DAYS);
+    page = Math.min(lastPage, Math.floor((shownDay - firstDay) / DAY_MS / PAGE_DAYS));
+    drawChart();
+  });
   const pageDays = () =>
     Array.from({ length: PAGE_DAYS }, (_, i) => iso(new Date(firstDay.getTime() + (page * PAGE_DAYS + i) * DAY_MS)));
   const chart = document.getElementById("pulse-chart");
@@ -605,6 +662,7 @@ async function renderLatest() {
       .join("")}<span class="ms ms-today ms-high" style="--x:100%"><span class="ms-dot"></span><span class="ms-text"><b>${fmtShort(
       iso(today)
     )}</b>היום</span></span></div>`;
+    placeLabels(el);
     el.querySelectorAll("button.ms").forEach((b) =>
       b.addEventListener("click", () => {
         const m = data.milestones[+b.dataset.i];
@@ -622,7 +680,22 @@ async function renderLatest() {
       })
     );
   }
+  // Put each label above or below the line, whichever side is free, so close days don't collide.
+  function placeLabels(el) {
+    if (narrow.matches) return; // on a phone the milestones are a vertical list
+    const marks = [...el.querySelectorAll(".ms")].sort((a, b) => a.getBoundingClientRect().left - b.getBoundingClientRect().left);
+    const lastEnd = { high: -Infinity, low: -Infinity };
+    for (const m of marks) {
+      m.classList.remove("ms-high", "ms-low");
+      m.classList.add("ms-high");
+      const r = m.querySelector(".ms-text").getBoundingClientRect();
+      const side = r.left > lastEnd.high + 28 ? "high" : r.left > lastEnd.low + 28 ? "low" : lastEnd.high <= lastEnd.low ? "high" : "low";
+      m.classList.replace("ms-high", `ms-${side}`);
+      lastEnd[side] = r.right;
+    }
+  }
   drawMilestones();
+  window.addEventListener("resize", () => placeLabels(document.getElementById("milestones")));
 
   older.addEventListener("click", () => {
     page = Math.max(0, page - 1);

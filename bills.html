@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/site.css?v=20261220d">
+  <link rel="stylesheet" href="css/site.css?v=20261220h">
 </head>
 <body data-page="bills">
   <main class="container">
@@ -17,6 +17,8 @@
       <p class="lead">כל הצעות החוק שהונחו בכנסת ה-26: מה הוצע, מי הציע, ובאיזה שלב זה נמצא.</p>
     </div>
 
+    <div class="active-bar" id="active-bar" hidden></div>
+    <div class="pl-title" id="pl-title">שלבי החקיקה</div>
     <div class="pipeline" id="pipeline" aria-label="שלבי החקיקה"></div>
 
     <section>
@@ -34,7 +36,7 @@
 
       <div class="bill-head">
         <div class="muted small" id="bill-count"></div>
-        <button class="linkish small" id="bill-clear" hidden>ניקוי הסינון</button>
+
       </div>
       <ol class="bill-list" id="bill-list"></ol>
       <button class="btn-more" id="bill-more" hidden>הצג עוד</button>
@@ -43,8 +45,8 @@
     <p class="provenance-line muted small">מקור: המידע הפתוח של הכנסת. נאסף ב-<span id="bill-collected"></span>. <a href="about.html">על המקורות והעקרונות ←</a></p>
   </main>
   <dialog class="popup" id="popup" aria-label="פרטי הצעת החוק"></dialog>
-  <script src="js/layout.js?v=20261220d"></script>
-  <script src="js/government.js?v=20261220d"></script>
-  <script src="js/bills.js?v=20261220d"></script>
+  <script src="js/layout.js?v=20261220h"></script>
+  <script src="js/government.js?v=20261220h"></script>
+  <script src="js/bills.js?v=20261220h"></script>
 </body>
 </html>

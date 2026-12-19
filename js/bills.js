@@ -33,7 +33,7 @@ const kindOf = (b) => KINDS.find((k) => k.test(b.name)).key;
 async function renderBills() {
   const list = document.getElementById("bill-list");
   if (!list) return;
-  const data = await (await fetch("data/bills.json?v=20261220d")).json();
+  const data = await (await fetch("data/bills.json?v=20261220h")).json();
   const { bills, people, meta } = data;
   bills.forEach((b) => {
     if (b.prev && !Array.isArray(b.prev)) b.prev = null; // older data format
@@ -130,6 +130,7 @@ async function renderBills() {
         sponsor = sponsor === b.dataset.id ? null : b.dataset.id;
         shown = PAGE;
         draw();
+        if (sponsor) document.getElementById("active-bar").scrollIntoView({ behavior: "smooth", block: "start" });
       })
     );
   }
@@ -155,10 +156,70 @@ async function renderBills() {
     </button></li>`;
   }
 
+  // A bar that says exactly what is filtered, with a ✕ on each filter and a "clear all".
+  // It sticks to the top while scrolling, so it's clear the numbers above follow the filter.
+  function drawActive(rows) {
+    const chips = [];
+    if (q.value.trim()) chips.push(["q", `חיפוש: "${q.value.trim()}"`]);
+    if (sponsor) chips.push(["sponsor", `יוזם/ת: ${people[sponsor]?.name || ""}`]);
+    if (partySel.value) chips.push(["party", `מפלגה: ${shortParty(partySel.value)}`]);
+    if (kindSel.value) chips.push(["kind", `סוג: ${KINDS.find((k) => k.key === kindSel.value).label}`]);
+    if (originSel.value) chips.push(["origin", originSel.value === "prev" ? "הוגשו מחדש" : "חדשות"]);
+    if (stage) chips.push(["stage", `שלב: ${[...STAGES, STOPPED].find((x) => x.key === stage).label}`]);
+    if (day) chips.push(["day", `הונחו ב-${fmtDate(day)}`]);
+    const bar = document.getElementById("active-bar");
+    bar.hidden = !chips.length;
+    if (!chips.length) return;
+    const again = rows.filter((b) => b.prev).length;
+    bar.innerHTML = `<div class="ab-summary"><b>${rows.length}</b> מתוך ${bills.length} הצעות${
+      again ? ` · ${again} הוגשו מחדש` : ""
+    }</div>
+      <div class="ab-chips">${chips
+        .map(([k, label]) => `<button class="ab-chip" data-k="${k}" aria-label="הסרת הסינון ${esc(label)}">${esc(label)}<span aria-hidden="true">✕</span></button>`)
+        .join("")}</div>
+      <button class="ab-clear" id="ab-clear">נקה הכל</button>`;
+    bar.querySelectorAll(".ab-chip").forEach((c) =>
+      c.addEventListener("click", () => {
+        const k = c.dataset.k;
+        if (k === "q") q.value = "";
+        if (k === "sponsor") sponsor = null;
+        if (k === "party") partySel.value = "";
+        if (k === "kind") kindSel.value = "";
+        if (k === "origin") originSel.value = "";
+        if (k === "stage") stage = null;
+        if (k === "day") {
+          day = null;
+          history.replaceState(null, "", "bills.html");
+        }
+        shown = PAGE;
+        draw();
+      })
+    );
+    document.getElementById("ab-clear").addEventListener("click", clearAll);
+  }
+
+  // Briefly highlight the numbers that changed, so a new filter is noticed.
+  let lastPipeline = "";
+  function flashIfChanged() {
+    const now = [...document.querySelectorAll(".pl-step b")].map((b) => b.textContent).join(",");
+    if (lastPipeline && now !== lastPipeline) {
+      document.querySelectorAll(".pl-step").forEach((el) => {
+        el.classList.remove("is-flash");
+        void el.offsetWidth;
+        el.classList.add("is-flash");
+      });
+    }
+    lastPipeline = now;
+  }
+
   function draw() {
     const base = baseFiltered();
     const rows = stage ? base.filter((b) => b._stage === stage) : base;
     drawPipeline(base);
+    flashIfChanged();
+    drawActive(rows);
+    document.getElementById("pl-title").textContent =
+      base.length === bills.length ? "שלבי החקיקה – כל ההצעות" : `שלבי החקיקה – ${base.length} ההצעות שבסינון`;
     drawTopSponsors(stage ? rows : base);
     list.innerHTML = rows.length
       ? rows.slice(0, shown).map(row).join("")
@@ -174,7 +235,6 @@ async function renderBills() {
     document.getElementById("bill-count").textContent = active
       ? `${rows.length} מתוך ${bills.length} הצעות${day ? ` · הונחו ב-${fmtDate(day)}` : ""}`
       : `${bills.length} הצעות, מהחדשה לישנה`;
-    document.getElementById("bill-clear").hidden = !active;
     const more = document.getElementById("bill-more");
     const left = rows.length - Math.min(shown, rows.length);
     more.hidden = left <= 0;
@@ -199,14 +259,14 @@ async function renderBills() {
     shown += PAGE;
     draw();
   });
-  document.getElementById("bill-clear").addEventListener("click", () => {
+  function clearAll() {
     q.value = "";
     partySel.value = kindSel.value = originSel.value = "";
     sponsor = stage = day = null;
     history.replaceState(null, "", "bills.html");
     shown = PAGE;
     draw();
-  });
+  }
   draw();
 }
 
