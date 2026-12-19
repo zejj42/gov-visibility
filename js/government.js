@@ -91,7 +91,7 @@ function billItem(b, people, meta) {
   };
 }
 let billsCache = null;
-const loadBills = async () => (billsCache ||= await (await fetch("data/bills.json?v=20261220h")).json());
+const loadBills = async () => (billsCache ||= await (await fetch("data/bills.json?v=20261220k")).json());
 
 // Sponsors as "name · party" chips, main sponsor first.
 function sponsorChips(list) {
@@ -123,6 +123,8 @@ function openDialog(bodyHtml, opts = {}) {
   }
   const framed = !!(opts.head || opts.foot);
   dlg.classList.toggle("framed", framed);
+  const back = opts.back ? `<button class="popup-back">→ ${esc(opts.back.label)}</button>` : "";
+  if (back) bodyHtml = back + bodyHtml;
   dlg.innerHTML = framed
     ? `<article class="popup-body framed-body"><button class="popup-close" aria-label="סגירה">✕</button>
         <div class="pop-head">${opts.head || ""}</div>
@@ -134,6 +136,7 @@ function openDialog(bodyHtml, opts = {}) {
   if (!dlg.open) dlg.showModal();
   dlg.scrollTop = 0;
   dlg.querySelector(".pop-scroll")?.scrollTo(0, 0);
+  if (opts.back) dlg.querySelector(".popup-back").addEventListener("click", opts.back.go);
   return dlg;
 }
 
@@ -184,7 +187,7 @@ function enableSwipeToClose(dlg) {
   });
 }
 
-function showItem(it, data) {
+function showItem(it, data, opts = {}) {
   let body;
   if (it.kind === "gap") {
     body = `<div class="item-head"><span class="kind kind-gap">לא פורסמה</span><span class="muted small">החלטה מס' ${it.number}</span></div>
@@ -229,11 +232,11 @@ function showItem(it, data) {
       }
       ${sourceLine(it.source)}`;
   }
-  openDialog(body);
+  openDialog(body, opts);
 }
 
-// A day's decisions (or laws) as a short list; each opens its own details.
-function showDayItems(day, its, data) {
+// A day's decisions (or laws) as a short list; each opens its own details, with a way back.
+function showDayItems(day, its, data, scrollTo = 0) {
   const k = its[0].kind;
   const dlg = openDialog(
     `<ol class="day-bills">${its
@@ -248,13 +251,19 @@ function showDayItems(day, its, data) {
         <h2>${its.length} ${k === "decision" ? "החלטות ממשלה" : "חוקים"} ביום הזה</h2>`,
     }
   );
+  dlg.querySelector(".pop-scroll").scrollTop = scrollTo;
   dlg.querySelectorAll(".day-bills button").forEach((btn) =>
-    btn.addEventListener("click", () => showItem(its.find((i) => i.id === btn.dataset.id), data))
+    btn.addEventListener("click", () => {
+      const pos = dlg.querySelector(".pop-scroll").scrollTop;
+      showItem(its.find((i) => i.id === btn.dataset.id), data, {
+        back: { label: `חזרה ל-${its.length} ${its[0].kind === "decision" ? "ההחלטות" : "החוקים"} מ-${fmtShort(day)}`, go: () => showDayItems(day, its, data, pos) },
+      });
+    })
   );
 }
 
 // All bills tabled on one day: the first few, and a link to the full list on the bills page.
-function showDayBills(day, b) {
+function showDayBills(day, b, scrollTo = 0) {
   const list = b.bills.filter((x) => x.date === day);
   const again = list.filter((x) => Array.isArray(x.prev)).length;
   const FIRST = 12;
@@ -278,8 +287,14 @@ function showDayBills(day, b) {
       }</a>`,
     }
   );
+  dlg.querySelector(".pop-scroll").scrollTop = scrollTo;
   dlg.querySelectorAll(".day-bills button").forEach((btn) =>
-    btn.addEventListener("click", () => showItem(billItem(list.find((x) => String(x.id) === btn.dataset.id), b.people, b.meta)))
+    btn.addEventListener("click", () => {
+      const pos = dlg.querySelector(".pop-scroll").scrollTop;
+      showItem(billItem(list.find((x) => String(x.id) === btn.dataset.id), b.people, b.meta), b, {
+        back: { label: `חזרה ל-${list.length} ההצעות מ-${fmtShort(day)}`, go: () => showDayBills(day, b, pos) },
+      });
+    })
   );
 }
 

@@ -1084,7 +1084,10 @@ a.pf:hover { background: rgba(27, 36, 48, .03); border-bottom: 0; }
 
 @media (max-width: 720px) {
   /* the bottom tab bar is the navigation on a phone, so the top bar goes */
-  .site-header { display: none; }
+  /* hide the bar itself but keep its navigation, which is the fixed bottom tab bar */
+  .site-header { position: static; background: none; border: 0; }
+  .site-header .container { min-height: 0; padding: 0; }
+  .site-header .brand { display: none; }
   .tl-head { top: 0; }
   .popup-body::before { width: 48px; height: 5px; top: 9px; }
   .popup-close { font-size: 1.3rem; }   /* same circle, bigger mark */
@@ -1135,3 +1138,26 @@ a.pf:hover { background: rgba(27, 36, 48, .03); border-bottom: 0; }
   .ab-chips { width: 100%; flex: none; }
   .ab-clear { width: 100%; flex: none; }
 }
+
+/* Filter bar in the site's own colours */
+.active-bar { background: var(--accent-soft); color: var(--ink); border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent); box-shadow: 0 4px 14px rgba(31, 95, 139, .12); }
+.ab-summary b { color: var(--accent); }
+.ab-chip { background: var(--surface); color: var(--ink); border: 1px solid color-mix(in srgb, var(--accent) 40%, var(--line)); }
+.ab-chip span { color: var(--accent); }
+.ab-chip:hover { background: var(--surface); border-color: var(--accent); }
+.ab-clear { background: var(--accent); color: #fff; }
+.ab-clear:hover { filter: brightness(1.1); }
+
+/* Footer always at the bottom of the screen, even on short pages */
+body { min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; }
+body > main { flex: 1 0 auto; width: 100%; }
+body > .pulse { flex: none; }
+.site-footer { flex-shrink: 0; margin-top: 48px; }
+.popup-back {
+  font: inherit; font-size: .9rem; font-weight: 700; cursor: pointer; color: var(--accent);
+  background: var(--accent-soft); border: 0; border-radius: 999px; padding: 6px 14px; margin-bottom: 12px; min-height: 36px;
+}
+.popup-back:hover { filter: brightness(.97); }
+.src-url { font-size: .82rem; font-weight: 600; overflow-wrap: anywhere; text-align: right; }
+.open-source { max-width: 560px; }
+.open-source .nc-icon { background: var(--ink); color: #fff; }

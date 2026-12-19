@@ -33,7 +33,7 @@ const kindOf = (b) => KINDS.find((k) => k.test(b.name)).key;
 async function renderBills() {
   const list = document.getElementById("bill-list");
   if (!list) return;
-  const data = await (await fetch("data/bills.json?v=20261220h")).json();
+  const data = await (await fetch("data/bills.json?v=20261220k")).json();
   const { bills, people, meta } = data;
   bills.forEach((b) => {
     if (b.prev && !Array.isArray(b.prev)) b.prev = null; // older data format
@@ -72,7 +72,7 @@ async function renderBills() {
   );
 
   // Everything except the stage, so the pipeline counts follow the other filters.
-  function baseFiltered() {
+  function baseFiltered(ignoreSponsor = false) {
     const words = q.value.trim().split(/\s+/).filter(Boolean);
     return bills.filter(
       (b) =>
@@ -80,7 +80,7 @@ async function renderBills() {
         (!partySel.value || mainParty(b) === partySel.value) &&
         (!kindSel.value || b._kind === kindSel.value) &&
         (!originSel.value || (originSel.value === "prev" ? !!b.prev : !b.prev)) &&
-        (!sponsor || mainId(b) === sponsor) &&
+        (ignoreSponsor || !sponsor || mainId(b) === sponsor) &&
         (!day || b.date === day)
     );
   }
@@ -130,7 +130,6 @@ async function renderBills() {
         sponsor = sponsor === b.dataset.id ? null : b.dataset.id;
         shown = PAGE;
         draw();
-        if (sponsor) document.getElementById("active-bar").scrollIntoView({ behavior: "smooth", block: "start" });
       })
     );
   }
@@ -220,7 +219,9 @@ async function renderBills() {
     drawActive(rows);
     document.getElementById("pl-title").textContent =
       base.length === bills.length ? "שלבי החקיקה – כל ההצעות" : `שלבי החקיקה – ${base.length} ההצעות שבסינון`;
-    drawTopSponsors(stage ? rows : base);
+    // The sponsor grid ignores the sponsor choice itself, so the others stay there to switch to.
+    const forSponsors = baseFiltered(true);
+    drawTopSponsors(stage ? forSponsors.filter((b) => b._stage === stage) : forSponsors);
     list.innerHTML = rows.length
       ? rows.slice(0, shown).map(row).join("")
       : `<li class="bill-empty">לא נמצאו הצעות חוק. נסו מילה אחרת או נקו את הסינון.</li>`;
