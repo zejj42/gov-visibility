@@ -54,7 +54,7 @@ def main():
         return names[pid]
 
     # Party and Knesset seat of everyone in the 26th Knesset.
-    print("Knesset members…")
+    print("Knesset members…", flush=True)
     k_rows = get_all("KNS_PersonToPosition", f"KnessetNum eq {KNESSET}")
 
     def person_info(pid):
@@ -68,7 +68,7 @@ def main():
         }
 
     # Members of the government.
-    print("government members…")
+    print("government members…", flush=True)
     members = []
     for p in get_all("KNS_PersonToPosition", f"GovernmentNum eq {GOV}"):
         if not p.get("IsCurrent"):
@@ -86,7 +86,7 @@ def main():
     data["people"] = {str(pid): person_info(pid) for pid in sorted({m["personId"] for m in members})}
 
     # Laws passed in this Knesset.
-    print("laws…")
+    print("laws…", flush=True)
     party_of = {}
     existing = {it["id"]: it for it in data["items"] if it["kind"] == "law"}
     sessions = {s["PlenumSessionID"]: s["StartDate"][:10] for s in get_all("KNS_PlenumSession", f"KnessetNum eq {KNESSET}")}
@@ -137,7 +137,7 @@ def main():
 
     with open(PATH, "w", encoding="utf-8") as f:
         json.dump(data, f, ensure_ascii=False, indent=1)
-    print(f"{len(members)} member roles, {len(data['people'])} people, {len(laws)} laws → {os.path.normpath(PATH)}")
+    print(f"{len(members)} member roles, {len(data['people'])} people, {len(laws)} laws → {os.path.normpath(PATH)}", flush=True)
 
 
 if __name__ == "__main__":

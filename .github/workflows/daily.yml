@@ -23,6 +23,7 @@ jobs:
     # On a push the code just changed, so publish it as is; refresh data on the schedule or by hand.
     if: github.event_name != 'push'
     runs-on: ubuntu-latest
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v7

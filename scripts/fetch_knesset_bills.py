@@ -29,13 +29,13 @@ def norm(name):
 
 
 def main():
-    print("bills…")
+    print("bills…", flush=True)
     bills = get_all("KNS_Bill", f"KnessetNum eq {KNESSET}")
     ids = {b["BillID"] for b in bills}
     status = {s["StatusID"]: s["Desc"] for s in get_all("KNS_Status")}
 
     # First date each bill appeared on the plenum's agenda.
-    print("plenum sessions…")
+    print("plenum sessions…", flush=True)
     first_seen = {}
     for s in get_all("KNS_PlenumSession", f"KnessetNum eq {KNESSET}"):
         day = s["StartDate"][:10]
@@ -45,14 +45,14 @@ def main():
                 first_seen[bid] = day
 
     # Sponsors, main sponsor first (Ordinal 1).
-    print("sponsors…")
+    print("sponsors…", flush=True)
     sponsors = {}
     for row in get_all("KNS_BillInitiator", f"BillID ge {min(ids)}"):
         if row["BillID"] in ids and row["IsInitiator"]:
             sponsors.setdefault(row["BillID"], []).append((row["Ordinal"] or 99, row["PersonID"]))
 
     # Party of each Knesset member (latest faction membership in this Knesset).
-    print("members…")
+    print("members…", flush=True)
     party = {}
     for p in get_all("KNS_PersonToPosition", f"KnessetNum eq {KNESSET}"):
         if p.get("FactionName"):
@@ -69,7 +69,7 @@ def main():
 
     # Re-proposed bills: the same bill name in an earlier Knesset. For each match: its number,
     # how far it got there, and the first date it was on that Knesset's plenum agenda.
-    print("earlier Knessets…")
+    print("earlier Knessets…", flush=True)
     earlier = {}
     for k in EARLIER:
         session_day = {x["PlenumSessionID"]: x["StartDate"][:10] for x in get_all("KNS_PlenumSession", f"KnessetNum eq {k}")}
@@ -93,8 +93,8 @@ def main():
         days = [d for d in days if d]
         return old_id, min(days) if days else None
 
-    print(f"  {len(old_ids)} matching earlier bills, reading their dates…")
-    with ThreadPoolExecutor(max_workers=8) as pool:
+    print(f"  {len(old_ids)} matching earlier bills, reading their dates…", flush=True)
+    with ThreadPoolExecutor(max_workers=2) as pool:
         old_day = dict(pool.map(first_day, old_ids.items()))
 
     def history(bid):
@@ -142,7 +142,7 @@ def main():
     }
     with open(OUT, "w", encoding="utf-8") as f:
         json.dump(data, f, ensure_ascii=False, separators=(",", ":"))
-    print(f"wrote {len(out_bills)} bills, {len(people_ids)} sponsors → {os.path.normpath(OUT)}")
+    print(f"wrote {len(out_bills)} bills, {len(people_ids)} sponsors → {os.path.normpath(OUT)}", flush=True)
 
 
 if __name__ == "__main__":
