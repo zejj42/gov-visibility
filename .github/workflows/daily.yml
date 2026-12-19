@@ -3,8 +3,11 @@ name: Daily update and publish
 # Every day: refresh the data from the Knesset's official open data, commit any changes,
 # and publish the site to GitHub Pages. Also publishes on every push to main.
 on:
-  schedule:
-    - cron: "30 3 * * *"   # 03:30 UTC (05:30 / 06:30 in Israel)
+  # Daily schedule paused: the Knesset server rate-limits requests from GitHub's servers,
+  # and we don't want to hammer it. Data is refreshed by hand (Actions tab → Run workflow,
+  # or run the scripts locally) until a gentler setup is in place.
+  # schedule:
+  #   - cron: "30 3 * * *"   # 03:30 UTC (05:30 / 06:30 in Israel)
   workflow_dispatch:
   push:
     branches: [main]
