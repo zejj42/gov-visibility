@@ -22,7 +22,7 @@
     "afterbegin",
     `<header class="site-header">
       <div class="container">
-        <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">◎</span>מה הממשלה עושה?</a>
+        <a class="brand" href="index.html">מה הממשלה עושה?</a>
         <nav class="nav" aria-label="ניווט ראשי">${links}</nav>
       </div>
     </header>`
@@ -33,7 +33,7 @@
     `<footer class="site-footer">
       <div class="container">
         <span>אתר לקריאה בלבד. כל המידע מגיע ממקורות רשמיים בלבד.</span>
-        <span>אתר עצמאי, לא אתר ממשלתי. <a href="https://github.com/zejj42/gov-visibility" target="_blank" rel="noopener">קוד פתוח ↗</a></span>
+        <span>אתר עצמאי, לא אתר ממשלתי. <a href="about.html">אודות</a> · <a href="https://github.com/zejj42/gov-visibility" target="_blank" rel="noopener">קוד פתוח ↗</a></span>
       </div>
     </footer>`
   );

@@ -1161,3 +1161,29 @@ body > .pulse { flex: none; }
 .src-url { font-size: .82rem; font-weight: 600; overflow-wrap: anywhere; text-align: right; }
 .open-source { max-width: 560px; }
 .open-source .nc-icon { background: var(--ink); color: #fff; }
+
+/* ---------- Tabs: clearer "you are here" ---------- */
+.nav a[aria-current="page"] { background: var(--accent-soft); color: var(--accent); font-weight: 700; box-shadow: inset 0 -2px 0 var(--accent); }
+@media (max-width: 720px) {
+  /* five tabs on a phone; About lives in the footer */
+  .nav { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .nav a[href="about.html"] { display: none; }
+  .nav a { color: var(--ink-soft); font-size: .68rem; }
+  .nav a[aria-current="page"] { background: none; box-shadow: none; color: var(--accent); font-weight: 800; }
+  .nav a[aria-current="page"] .nav-icon { background: color-mix(in srgb, var(--accent) 16%, transparent); padding: 4px 16px; border-radius: 999px; stroke-width: 2.2; }
+  .nav a .nav-icon { padding: 4px 16px; border-radius: 999px; transition: background .15s; }
+}
+
+/* ---------- Chart: bigger dates and legend ---------- */
+.pc-label { font-size: .85rem; height: 52px; }
+.pc-day.is-start .pc-label::after, .pc-day.is-today .pc-label::after, .pc-day.is-knesset .pc-label::after { font-size: .75rem; }
+.pulse-foot .pulse-legend { font-size: 1.02rem; gap: 22px; }
+.pulse-foot .pc-legend { width: 22px; height: 22px; }
+.pc-range { font-size: 1.1rem; }
+@media (max-width: 720px) {
+  .pc-label { font-size: .9rem; font-weight: 600; height: 50px; }
+  .pc-day:not(.is-start):not(.is-today):not(:first-child) .pc-label { color: var(--ink-soft); }
+  .pulse-foot .pulse-legend { font-size: .88rem; }
+  .pulse-foot .pc-legend { width: 16px; height: 16px; }
+}
+@media (max-width: 720px) { .nav a .nav-icon { box-sizing: content-box; } }

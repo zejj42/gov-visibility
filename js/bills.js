@@ -33,7 +33,7 @@ const kindOf = (b) => KINDS.find((k) => k.test(b.name)).key;
 async function renderBills() {
   const list = document.getElementById("bill-list");
   if (!list) return;
-  const data = await (await fetch("data/bills.json?v=20261220k")).json();
+  const data = await (await fetch("data/bills.json?v=20261220m")).json();
   const { bills, people, meta } = data;
   bills.forEach((b) => {
     if (b.prev && !Array.isArray(b.prev)) b.prev = null; // older data format

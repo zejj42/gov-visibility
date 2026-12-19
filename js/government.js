@@ -91,7 +91,7 @@ function billItem(b, people, meta) {
   };
 }
 let billsCache = null;
-const loadBills = async () => (billsCache ||= await (await fetch("data/bills.json?v=20261220k")).json());
+const loadBills = async () => (billsCache ||= await (await fetch("data/bills.json?v=20261220m")).json());
 
 // Sponsors as "name · party" chips, main sponsor first.
 function sponsorChips(list) {
