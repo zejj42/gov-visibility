@@ -4,8 +4,9 @@ name: Nightly update and publish
 # the site to GitHub Pages. Also publishes on every push to main.
 #
 # Schedule, in Israel time (GitHub applies the time zone, including summer time):
-#   22:00 – after the Knesset's day is over
-#   06:00 – catches anything published overnight
+#   22:00 – after the Knesset's day: the day's sessions, votes and new bills
+#   06:00 – catches late-night sessions and votes that ran past 22:00
+# (also listed in RUN_TIMES in scripts/settings.py – keep the two in step)
 # What is re-fetched on each run is set in scripts/settings.py (a normal run is ~75 requests).
 on:
   schedule:

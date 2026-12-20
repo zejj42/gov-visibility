@@ -10,8 +10,8 @@ How often each kind of data is re-fetched depends on how often it can change:
     once per bill and kept forever.
   - Names of Knesset members: almost never change; re-checked weekly.
 
-When runs happen is set in .github/workflows/daily.yml (cron + time zone); the values
-below only document it and are used for the site's "updated" note.
+Runs happen twice a day, in Israel time (see RUN_TIMES). The schedule itself is set in
+.github/workflows/daily.yml (cron + time zone); keep the two in step.
 """
 import os
 
@@ -28,9 +28,12 @@ REFRESH_DAYS = {
     "member_names": 7,
 }
 
-# Schedule of the automatic run (documentation; the source of truth is the workflow file).
+# Schedule of the automatic runs (the workflow file is the source of truth; keep in step).
 TIMEZONE = "Asia/Jerusalem"
-NIGHTLY_RUN = "22:00"
+RUN_TIMES = {
+    "22:00": "after the Knesset's day: the day's sessions, votes and new bills",
+    "06:00": "catches late-night Knesset sessions and votes that ran past 22:00",
+}
 
 # Politeness towards the Knesset open-data server (see knesset.py).
 MIN_SECONDS_BETWEEN_REQUESTS = 0.35

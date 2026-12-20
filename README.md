@@ -21,7 +21,14 @@ A read-only Hebrew site that shows what the Israeli government and Knesset are d
 
 ### Schedule
 
-The GitHub Action [`.github/workflows/daily.yml`](.github/workflows/daily.yml) runs at **22:00 and 06:00 Israel time**. It uses GitHub's `timezone: "Asia/Jerusalem"` option on the cron schedule, so summer and winter time are handled automatically. Each run refreshes the data, commits any changes, and publishes the site to GitHub Pages; every push to `main` also publishes. The time of the last refresh is shown in the site's footer (`data/updated.json`).
+The GitHub Action [`.github/workflows/daily.yml`](.github/workflows/daily.yml) runs **twice a day, in Israel time**:
+
+| Time | Why |
+|---|---|
+| 22:00 | After the Knesset's day: the day's sessions, votes and new bills |
+| 06:00 | Catches late-night sessions and votes that ran past 22:00 (e.g. budget votes) |
+
+Both runs are light (about 75 requests). The times are also listed in `RUN_TIMES` in `scripts/settings.py`. It uses GitHub's `timezone: "Asia/Jerusalem"` option on the cron schedule, so summer and winter time are handled automatically. Each run refreshes the data, commits any changes, and publishes the site to GitHub Pages; every push to `main` also publishes. The time of the last refresh is shown in the site's footer (`data/updated.json`).
 
 The site works out "today" and the government's day count in the visitor's browser, in Israel time (`Asia/Jerusalem`), so they are correct every day regardless of when the data was last fetched.
 
