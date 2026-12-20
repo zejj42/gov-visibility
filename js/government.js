@@ -91,7 +91,7 @@ function billItem(b, people, meta) {
   };
 }
 let billsCache = null;
-const loadBills = async () => (billsCache ||= await (await fetch("data/bills.json?v=20261220m")).json());
+const loadBills = async () => (billsCache ||= await (await fetch("data/bills.json?v=20261220n")).json());
 
 // Sponsors as "name · party" chips, main sponsor first.
 function sponsorChips(list) {
@@ -102,6 +102,12 @@ function sponsorChips(list) {
       )}</span><small>${esc(shortParty(p.party) || "מפלגה לא ברשומה")}</small></span>`
     )
     .join("")}</div>`;
+}
+
+// Today's date in Israel (YYYY-MM-DD), whatever time zone the visitor's device is set to.
+const SITE_TIMEZONE = "Asia/Jerusalem";
+function israelTodayIso() {
+  return new Intl.DateTimeFormat("en-CA", { timeZone: SITE_TIMEZONE, year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date());
 }
 
 async function loadData() {
@@ -325,7 +331,7 @@ async function renderGovernment() {
   const toIso = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
   const addDays = (d, n) => new Date(d.getTime() + n * DAY);
   const weekStart = (d) => addDays(d, -d.getDay()); // weeks start on Sunday
-  const today = toDate(toIso(new Date()));
+  const today = toDate(israelTodayIso());
 
   let kind = "all";
   let range = "month";
@@ -562,8 +568,7 @@ async function renderLatest() {
   const count = (k) => data.items.filter((i) => i.kind === k).length;
   const toDate = (iso) => new Date(iso + "T00:00:00");
   const iso = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
-  const now = new Date();
-  const today = toDate(iso(now));
+  const today = toDate(israelTodayIso());
   const start = toDate(data.meta.start);
   const day = Math.round((today - start) / 86400000) + 1;
   const people = new Set(data.members.map((m) => m.name)).size;

@@ -1,13 +1,18 @@
-name: Daily update and publish
+name: Nightly update and publish
 
-# Every day: refresh the data from the Knesset's official open data, commit any changes,
-# and publish the site to GitHub Pages. Also publishes on every push to main.
+# Refresh the data from the Knesset's official open data, commit any changes, and publish
+# the site to GitHub Pages. Also publishes on every push to main.
+#
+# Schedule, in Israel time (GitHub applies the time zone, including summer time):
+#   22:00 – after the Knesset's day is over
+#   06:00 – catches anything published overnight
+# What is re-fetched on each run is set in scripts/settings.py (a normal run is ~75 requests).
 on:
-  # Daily schedule paused: the Knesset server rate-limits requests from GitHub's servers,
-  # and we don't want to hammer it. Data is refreshed by hand (Actions tab → Run workflow,
-  # or run the scripts locally) until a gentler setup is in place.
-  # schedule:
-  #   - cron: "30 3 * * *"   # 03:30 UTC (05:30 / 06:30 in Israel)
+  schedule:
+    - cron: "0 22 * * *"
+      timezone: "Asia/Jerusalem"
+    - cron: "0 6 * * *"
+      timezone: "Asia/Jerusalem"
   workflow_dispatch:
   push:
     branches: [main]
@@ -32,10 +37,8 @@ jobs:
       - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
-      - name: Bills of the 26th Knesset
-        run: python3 scripts/fetch_knesset_bills.py
-      - name: Government members, parties and laws
-        run: python3 scripts/update_government.py
+      - name: Refresh data from the Knesset open data
+        run: python3 scripts/update.py
       - name: Commit changes
         run: |
           git config user.name "gov-visibility-bot"
@@ -44,7 +47,7 @@ jobs:
           if git diff --cached --quiet; then
             echo "No changes."
           else
-            git commit -m "data: daily update $(date -u +%Y-%m-%d)"
+            git commit -m "data: update $(TZ=Asia/Jerusalem date +'%Y-%m-%d %H:%M')"
             git push
           fi
 

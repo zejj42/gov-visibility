@@ -32,9 +32,18 @@
     "beforeend",
     `<footer class="site-footer">
       <div class="container">
-        <span>אתר לקריאה בלבד. כל המידע מגיע ממקורות רשמיים בלבד.</span>
+        <span>אתר לקריאה בלבד. כל המידע מגיע ממקורות רשמיים בלבד. <span id="last-updated"></span></span>
         <span>אתר עצמאי, לא אתר ממשלתי. <a href="about.html">אודות</a> · <a href="https://github.com/zejj42/gov-visibility" target="_blank" rel="noopener">קוד פתוח ↗</a></span>
       </div>
     </footer>`
   );
+
+  // "Last updated", written by the nightly data refresh (scripts/update.py) in Israel time.
+  fetch("data/updated.json", { cache: "no-cache" })
+    .then((r) => (r.ok ? r.json() : null))
+    .then((u) => {
+      const m = u && /^(\d{4})-(\d{2})-(\d{2})T(\d{2}:\d{2})/.exec(u.updatedAt);
+      if (m) document.getElementById("last-updated").textContent = `עודכן לאחרונה: ${+m[3]}.${+m[2]}.${m[1]}, ${m[4]}.`;
+    })
+    .catch(() => {});
 })();
