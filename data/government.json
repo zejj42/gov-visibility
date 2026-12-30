@@ -719,8 +719,8 @@
   },
   "12938": {
    "party": "ישראל ביתנו בראשות אביגדור ליברמן",
-   "isMK": true,
-   "leftKnesset": null
+   "isMK": false,
+   "leftKnesset": "2026-12-30"
   },
   "23591": {
    "party": "ישר!",
@@ -814,8 +814,8 @@
   },
   "30957": {
    "party": "ישר!",
-   "isMK": true,
-   "leftKnesset": null
+   "isMK": false,
+   "leftKnesset": "2026-12-30"
   },
   "30958": {
    "party": "ישר!",
