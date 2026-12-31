@@ -2,7 +2,7 @@
  "meta": {
   "government": 38,
   "start": "2026-12-10",
-  "collected": "2026-12-30",
+  "collected": "2026-12-31",
   "sources": [
    {
     "label": "מאגר החלטות הממשלה – gov.il",
@@ -415,6 +415,24 @@
      "party": "ישראל ביתנו בראשות אביגדור ליברמן"
     }
    ]
+  },
+  {
+   "id": "bill-1058734",
+   "kind": "law",
+   "date": "2026-12-30",
+   "number": "מ/1969/26",
+   "title": "הצעת חוק מס רכוש וקרן פיצויים (שיעור ההפרשה לקרן פיצויים בשנת 2026) (הוראת שעה), התשפ\"ז-2026",
+   "summary": null,
+   "status": "התקבלה בקריאה שלישית",
+   "inForce": null,
+   "sponsors": [],
+   "publication": null,
+   "source": {
+    "label": "מאגר החקיקה הלאומי – הכנסת",
+    "url": "https://main.knesset.gov.il/apps/legislation/main/bills/1058734"
+   },
+   "short": "חוק מס רכוש וקרן פיצויים (שיעור ההפרשה לקרן פיצויים בשנת 2026) (הוראת שעה)",
+   "sponsorList": []
   }
  ],
  "members": [
@@ -769,8 +787,8 @@
   },
   "30743": {
    "party": "הדמוקרטים",
-   "isMK": true,
-   "leftKnesset": null
+   "isMK": false,
+   "leftKnesset": "2026-12-30"
   },
   "30807": {
    "party": "הדמוקרטים",
